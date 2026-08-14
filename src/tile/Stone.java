@@ -2,9 +2,11 @@ package tile;
 
 import game.Game;
 
+import java.awt.*;
+
 public class Stone  extends Tile {
     public Stone(Game game) {
-        super(game);
+        super(game, new Color(0, 0, 204));
     }
 
     public void updateMe(int y, int x) {

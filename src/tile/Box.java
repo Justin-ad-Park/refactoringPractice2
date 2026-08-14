@@ -2,9 +2,11 @@ package tile;
 
 import game.Game;
 
+import java.awt.*;
+
 public class Box extends Tile {
     public Box(Game game) {
-        super(game);
+        super(game, new Color(139, 69, 19));
     }
 
     @Override

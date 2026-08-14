@@ -28,6 +28,11 @@ public class TileFactory {
         tileMap.put(Tile1.AIR, new Air(game));
         tileMap.put(Tile1.KEY1, new Key1(game));
         tileMap.put(Tile1.KEY2, new Key2(game));
+        tileMap.put(Tile1.UNBREAKABLE, new Unbeakable(game));
+
+        tileMap.put(Tile1.LOCK1, new Lock1(game));
+        tileMap.put(Tile1.LOCK2, new Lock2(game));
+        tileMap.put(Tile1.PLAYER, new Player(game));
 
     }
 
