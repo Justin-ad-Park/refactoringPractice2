@@ -1,5 +1,14 @@
 package tile;
 
-public enum Tile {
-    AIR, FLUX, UNBREAKABLE, PLAYER, STONE, FALLING_STONE, BOX, FALLING_BOX, KEY1, LOCK1, KEY2, LOCK2
+import game.Game;
+
+public abstract class Tile {
+    public Tile(Game game) {
+        this.game = game;
+    }
+
+    protected Game game;
+
+    public void updateMe(int y, int x) {}
+
 }

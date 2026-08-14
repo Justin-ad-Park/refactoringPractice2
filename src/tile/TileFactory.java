@@ -1,0 +1,33 @@
+package tile;
+
+import game.Game;
+import input.*;
+
+import java.awt.event.KeyEvent;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.Map;
+
+public class TileFactory {
+    private Game game;
+    private EnumMap<Tile1, Tile> tileMap = new EnumMap<>(Tile1.class);;
+
+    public TileFactory(Game game) {
+        this.game = game;
+
+        initTiles();
+    }
+
+    void initTiles() {
+        tileMap.put(Tile1.STONE, new Stone(game));
+        tileMap.put(Tile1.FALLING_STONE, new FallingStone(game));
+        tileMap.put(Tile1.BOX, new Stone(game));
+        tileMap.put(Tile1.FALLING_BOX, new FallingStone(game));
+
+    }
+
+    public Tile getTile(Tile1 key) {
+        return tileMap.get(key);
+    }
+
+}
