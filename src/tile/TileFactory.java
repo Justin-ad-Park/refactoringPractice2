@@ -24,10 +24,16 @@ public class TileFactory {
         tileMap.put(Tile1.BOX, new Stone(game));
         tileMap.put(Tile1.FALLING_BOX, new FallingStone(game));
 
+        tileMap.put(Tile1.FLUX, new Flux(game));
+        tileMap.put(Tile1.AIR, new Air(game));
+        tileMap.put(Tile1.KEY1, new Key1(game));
+        tileMap.put(Tile1.KEY2, new Key2(game));
+
     }
 
     public Tile getTile(Tile1 key) {
-        return tileMap.get(key);
+
+        return tileMap.getOrDefault(key, new DummyTile(game));
     }
 
 }

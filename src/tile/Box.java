@@ -15,4 +15,14 @@ public class Box extends Tile {
         }
     }
 
+    @Override
+    public void moveHorizontal(int dx) {
+        int newX = game.playerX + dx;
+
+        if (game.map[game.playerY][newX + dx] == Tile1.AIR) {
+            game.map[game.playerY][newX + dx] = game.map[game.playerY][newX];
+            game.moveToTile(newX, game.playerY);
+        }
+    }
+
 }

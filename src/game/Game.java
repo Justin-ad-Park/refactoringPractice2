@@ -17,8 +17,8 @@ public class Game extends JPanel implements KeyListener {
     private static final int FPS = 30;
     private static final int SLEEP = 1000 / FPS;
 
-    private int playerX = 1;
-    private int playerY = 1;
+    public int playerX = 1;
+    public int playerY = 1;
     public Tile1[][] map = {
             {Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE, Tile1.UNBREAKABLE},
             {Tile1.UNBREAKABLE, Tile1.PLAYER, Tile1.AIR, Tile1.FLUX, Tile1.FLUX, Tile1.UNBREAKABLE, Tile1.AIR, Tile1.UNBREAKABLE},
@@ -46,7 +46,7 @@ public class Game extends JPanel implements KeyListener {
         }).start();
     }
 
-    private void remove(Tile1 tile) {
+    public void remove(Tile1 tile) {
         for (int y = 0; y < map.length; y++) {
             for (int x = 0; x < map[y].length; x++) {
                 if (map[y][x] == tile) {
@@ -56,7 +56,7 @@ public class Game extends JPanel implements KeyListener {
         }
     }
 
-    private void moveToTile(int newX, int newY) {
+    public void moveToTile(int newX, int newY) {
         map[playerY][playerX] = Tile1.AIR;
         map[newY][newX] = Tile1.PLAYER;
         playerX = newX;
@@ -65,20 +65,30 @@ public class Game extends JPanel implements KeyListener {
 
     public void moveHorizontal(int dx) {
         int newX = playerX + dx;
-        if (map[playerY][newX] == Tile1.FLUX || map[playerY][newX] == Tile1.AIR) {
-            moveToTile(newX, playerY);
-        } else if ((map[playerY][newX] == Tile1.STONE || map[playerY][newX] == Tile1.BOX) &&
-                map[playerY][newX + dx] == Tile1.AIR && map[playerY + 1][newX] != Tile1.AIR) {
-            map[playerY][newX + dx] = map[playerY][newX];
-            moveToTile(newX, playerY);
+
+        if (map[playerY][newX] == Tile1.FLUX) {
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
+        } else if (map[playerY][newX] == Tile1.AIR) {
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
+        } else if (map[playerY][newX] == Tile1.STONE) {
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
+        } else if (map[playerY][newX] == Tile1.BOX) {
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
         } else if (map[playerY][newX] == Tile1.KEY1) {
-            remove(Tile1.LOCK1);
-            moveToTile(newX, playerY);
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
         } else if (map[playerY][newX] == Tile1.KEY2) {
-            remove(Tile1.LOCK2);
-            moveToTile(newX, playerY);
+            tileFactory.getTile(map[playerY][newX]).moveHorizontal(dx);
         }
     }
+
+    private void extracted(int dx, int newX) {
+        map[playerY][newX + dx] = map[playerY][newX];
+        moveToTile(newX, playerY);
+    }
+
+//    private void moveHorizontal(int newX) {
+//        moveToTile(newX, playerY);
+//    }
 
     public void moveVertical(int dy) {
         int newY = playerY + dy;
@@ -140,13 +150,7 @@ public class Game extends JPanel implements KeyListener {
     }
 
     private void updateTile(int y, int x) {
-        if (map[y][x] == Tile1.STONE) {
-            tileFactory.getTile(map[y][x]).updateMe(y, x);
-        } else if (map[y][x] == Tile1.FALLING_STONE) {
-            tileFactory.getTile(map[y][x]).updateMe(y, x);
-        } else if (map[y][x] == Tile1.BOX || map[y][x] == Tile1.FALLING_BOX) {
-            tileFactory.getTile(map[y][x]).updateMe(y, x);
-        }
+        tileFactory.getTile(map[y][x]).updateMe(y, x);
     }
 
     @Override

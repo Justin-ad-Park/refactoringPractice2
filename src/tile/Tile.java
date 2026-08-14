@@ -11,4 +11,5 @@ public abstract class Tile {
 
     public void updateMe(int y, int x) {}
 
+    public void moveHorizontal(int dx) {}
 }
