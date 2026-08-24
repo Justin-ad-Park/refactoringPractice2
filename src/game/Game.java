@@ -105,10 +105,12 @@ public class Game extends JPanel implements KeyListener {
 
             // 점수 계산
             score--;
+            System.out.println(playerX + " " + playerY + " " + score);
 
             // 성공 체크
-            System.out.println(playerX + " " + playerY + " " + score);
             if(playerY == 4 && playerX == 5) {
+                System.out.println("Game Success! score :" + score);
+
                 JOptionPane.showMessageDialog(null, "Game Success! score :" + score, "Game Success!", JOptionPane.INFORMATION_MESSAGE);
                 System.exit(0);
             }
